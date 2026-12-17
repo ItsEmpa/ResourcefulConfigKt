@@ -12,6 +12,7 @@ plugins {
 }
 
 subprojects {
+    if (name == "testProject") return@subprojects
     apply(plugin = "maven-publish")
     apply(plugin = "org.jetbrains.kotlin.jvm")
 
@@ -65,4 +66,10 @@ resourcefulGradle {
             )
         }
     }
+}
+repositories {
+    mavenCentral()
+}
+dependencies {
+    testImplementation(kotlin("test"))
 }
