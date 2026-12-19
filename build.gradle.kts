@@ -24,6 +24,9 @@ subprojects {
         Platform.NEOFORGE -> apply(plugin = "com.teamresourceful.plugins.minecraft-platform-neoforge")
     }
 
+    // for some reason it breaks without this
+    tasks.withType<JavaCompile>().configureEach { enabled = false }
+
     repositories {
         maven("https://prmaven.neoforged.net/NeoForge/pr2879")
         mavenCentral()
